@@ -10,11 +10,15 @@ import React, {
 import { useAuth } from "./auth";
 import { useViewMode } from "./viewMode";
 
-const TOKEN_KEY = "marchand_token";
+const TOKEN_KEY = "jatek_token";
 
 async function fetchMyDriver(): Promise<Driver | null> {
   const domain = process.env.EXPO_PUBLIC_DOMAIN;
-  const base = domain ? `https://${domain}` : "";
+  const base = domain
+    ? domain.startsWith("http")
+      ? domain.replace(/\/+$/, "")
+      : `https://${domain}`
+    : "";
   const token = await AsyncStorage.getItem(TOKEN_KEY);
   const res = await fetch(`${base}/api/drivers/me`, {
     headers: token ? { Authorization: `Bearer ${token}` } : undefined,

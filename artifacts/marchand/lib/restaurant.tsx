@@ -14,7 +14,7 @@ import React, {
 
 import { useAuth } from "./auth";
 
-const KEY = "marchand_selected_restaurant";
+const KEY = "jatek_selected_restaurant";
 
 type Ctx = {
   loading: boolean;

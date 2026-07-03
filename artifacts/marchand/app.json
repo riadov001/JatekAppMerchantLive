@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "Marchand",
-    "slug": "marchand",
+    "name": "Jatek Merchant",
+    "slug": "jatek-merchant",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "marchand",
+    "scheme": "jatek-merchant",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/images/icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#E91E63"
     },
     "ios": {
       "supportsTablet": false

@@ -1,7 +1,7 @@
 const colors = {
   light: {
     text: "#1a1a1a",
-    tint: "#ff6b35",
+    tint: "#E91E63",
 
     background: "#ffffff",
     foreground: "#1a1a1a",
@@ -9,7 +9,7 @@ const colors = {
     card: "#fafafa",
     cardForeground: "#1a1a1a",
 
-    primary: "#ff6b35",
+    primary: "#E91E63",
     primaryForeground: "#ffffff",
 
     secondary: "#f4f4f5",
@@ -18,8 +18,8 @@ const colors = {
     muted: "#f4f4f5",
     mutedForeground: "#71717a",
 
-    accent: "#fff1ec",
-    accentForeground: "#ff6b35",
+    accent: "#FCE4EC",
+    accentForeground: "#E91E63",
 
     destructive: "#ef4444",
     destructiveForeground: "#ffffff",

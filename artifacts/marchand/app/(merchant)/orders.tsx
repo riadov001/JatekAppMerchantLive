@@ -1,6 +1,10 @@
-import { useListOrders } from "@workspace/api-client-react";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  getListOrdersQueryKey,
+  useListOrders,
+} from "@workspace/api-client-react";
 import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -14,6 +18,7 @@ import {
 
 import { StatusBadge } from "@/components/StatusBadge";
 import { useColors } from "@/hooks/useColors";
+import { useSSE } from "@/hooks/useSSE";
 import { formatDate, formatMAD } from "@/lib/format";
 import { useRestaurant } from "@/lib/restaurant";
 
@@ -30,6 +35,7 @@ const FILTERS: Array<{ key: string | null; label: string }> = [
 export default function MerchantOrdersList() {
   const colors = useColors();
   const router = useRouter();
+  const qc = useQueryClient();
   const { selected } = useRestaurant();
   const [filter, setFilter] = useState<string | null>(null);
 
@@ -37,8 +43,28 @@ export default function MerchantOrdersList() {
     selected
       ? { restaurantId: selected.id, ...(filter ? { status: filter } : {}) }
       : undefined,
-    { query: { enabled: !!selected, refetchInterval: 15000 } as any },
+    { query: { enabled: !!selected, refetchInterval: 30000 } as any },
   );
+
+  // Live updates: invalidate the order list whenever the SSE channel fires.
+  const onSSEEvent = useCallback(
+    (eventType: string) => {
+      if (
+        eventType === "new_order" ||
+        eventType === "order_updated" ||
+        eventType === "order_accepted"
+      ) {
+        qc.invalidateQueries({ queryKey: getListOrdersQueryKey() });
+      }
+    },
+    [qc],
+  );
+
+  useSSE({
+    channels: selected ? [`restaurant:${selected.id}`] : [],
+    onEvent: onSSEEvent,
+    enabled: !!selected,
+  });
 
   if (!selected) {
     return (

@@ -14,10 +14,10 @@ import React, {
   useState,
 } from "react";
 
-const TOKEN_KEY = "marchand_token";
-const USER_KEY = "marchand_user";
-const VIEW_MODE_KEY = "marchand_view_mode";
-const SELECTED_RESTAURANT_KEY = "marchand_selected_restaurant";
+const TOKEN_KEY = "jatek_token";
+const USER_KEY = "jatek_user";
+const VIEW_MODE_KEY = "jatek_view_mode";
+const SELECTED_RESTAURANT_KEY = "jatek_selected_restaurant";
 
 let currentToken: string | null = null;
 

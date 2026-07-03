@@ -26,7 +26,11 @@ SplashScreen.preventAutoHideAsync();
 
 const domain = process.env.EXPO_PUBLIC_DOMAIN;
 if (domain) {
-  setBaseUrl(`https://${domain}`);
+  // Accept both "ma.jatek.app" and "https://ma.jatek.app"
+  const base = domain.startsWith("http")
+    ? domain.replace(/\/+$/, "")
+    : `https://${domain}`;
+  setBaseUrl(base);
 }
 
 const queryClient = new QueryClient({

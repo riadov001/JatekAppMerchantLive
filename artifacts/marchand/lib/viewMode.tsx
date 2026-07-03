@@ -11,7 +11,7 @@ import React, {
 import { useAuth } from "./auth";
 
 export type ViewMode = "merchant" | "driver";
-const KEY = "marchand_view_mode";
+const KEY = "jatek_view_mode";
 
 type Ctx = {
   loading: boolean;
