@@ -30,6 +30,15 @@ Mobile app (Expo) for the Jatek food delivery platform in Oujda, Morocco. Used b
 ## Custom backend addition
 - `GET /api/drivers/me` — returns the driver row for the authenticated user (added in `artifacts/api-server/src/routes/drivers.ts`, placed before `/:id`).
 
+## How to Run on Replit
+- **Install deps:** `pnpm install --prefer-offline` (first run needs `pnpm store add shell-quote@1.8.3` if blocked by the package firewall)
+- **Push DB schema:** `pnpm --filter @workspace/db run push-force`
+- **API Server:** workflow `artifacts/api-server: API Server` — builds + starts on port 8080
+- **Expo app:** workflow `artifacts/marchand: expo` — Metro bundler on port 19430; scan QR with Expo Go
+- **EXPO_PUBLIC_DOMAIN** env var controls the API base URL the app points to (set to `$REPLIT_DEV_DOMAIN` in dev)
+- DATABASE_URL is injected automatically by Replit (runtime-managed)
+
 ## Notes
 - `app.json` has `experiments.typedRoutes = false` (we delete the stale `.expo/types/router.d.ts`).
 - Query option overrides are cast `as any` because the orval-generated `UseQueryOptions` strictly requires `queryKey` (the hook fills it in at runtime).
+- `shell-quote@1.8.3` is blocked by the Replit package firewall; fix: `pnpm store add shell-quote@1.8.3` then `pnpm install --prefer-offline`.
